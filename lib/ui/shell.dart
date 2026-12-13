@@ -100,9 +100,18 @@ class _ShellState extends State<Shell> {
           ],
         ),
         drawer: wide ? null : Drawer(child: menu),
-        body: Row(children: [
+        body: Column(children: [
+          if (s.demo)
+            MaterialBanner(
+              backgroundColor: Colors.amber.shade100,
+              content: const Text(
+                  'وضع العرض التجريبي — البيانات وهمية والحفظ مقفول لحد ما يتربط Firebase.'),
+              actions: const [SizedBox.shrink()],
+            ),
+          Expanded(child: Row(children: [
           if (wide) SizedBox(width: 260, child: Material(elevation: 1, child: menu)),
           Expanded(child: KeyedSubtree(key: ValueKey(current.title), child: current.builder(context))),
+        ])),
         ]),
       ),
     );

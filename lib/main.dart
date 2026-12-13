@@ -12,7 +12,9 @@ import 'ui/shell.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('ar');
-  const demo = bool.fromEnvironment('DEMO');
+  // وضع العرض: لو طلبناه صراحة، أو لو Firebase لسه ما اتربطش (الإعدادات لسه REPLACE_ME)
+  final demo = const bool.fromEnvironment('DEMO') ||
+      DefaultFirebaseOptions.currentPlatform.apiKey == 'REPLACE_ME';
   if (demo) {
     const role = String.fromEnvironment('DEMO_ROLE', defaultValue: 'مدير');
     runApp(ChangeNotifierProvider(
